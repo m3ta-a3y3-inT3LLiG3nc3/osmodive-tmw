@@ -26,8 +26,8 @@ internal sealed class Settings
     [JsonPropertyName("model")] public ModelChoice Model { get; set; } = new(ModelKind.Claude);
     /// <summary>Ask GitHub once a day for a newer OsmoDive. On by default.</summary>
     [JsonPropertyName("checkUpdates")] public bool CheckUpdates { get; set; } = true;
-    /// <summary>Share anonymous usage data (on by default). See <see cref="Usage"/> and the README's privacy section.</summary>
-    [JsonPropertyName("analytics")] public bool Analytics { get; set; } = true;
+    /// <summary>Share anonymous usage data (off by default in M3ta-OS builds). See <see cref="Usage"/> and the README's privacy section.</summary>
+    [JsonPropertyName("analytics")] public bool Analytics { get; set; } = false;
 
     public static string Folder => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "OsmoDive");
     public static string LocalFolder => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "OsmoDive");

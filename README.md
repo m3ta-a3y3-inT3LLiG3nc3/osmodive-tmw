@@ -6,6 +6,8 @@
 
 [Website](https://dive.osmosync.com) · [Watch the demo](https://youtu.be/fehJJVGhUUU) · [Install](#install) · [OsmoDive vs Skydive](#osmodive-vs-openai-skydive) · [Privacy](#privacy-and-analytics) · [FAQ](#faq)
 
+> **M3ta-OS Hardening & Wiring:** This fork (`osmodive-tmw`) is synced to upstream `v0.8.0` (`2a13713`) and ships with telemetry **off by default** (`Analytics.defaultOptIn = false`, empty PostHog project key), `oMLX (M3ta-OS)` (`http://127.0.0.1:8000/v1`) as the first local model preset, and `M3taGuard` restricted-lane protection plus mandatory T3/T4 confirmation. See [`AGENTS.md`](AGENTS.md) and [`CONTEXT.md`](CONTEXT.md), and run `Support/m3ta-status.sh` for a read-only wiring check.
+
 [![Skydive, but free: OsmoDive demo video. Open source, runs on Claude.](docs/images/osmodive-video.jpg)](https://youtu.be/fehJJVGhUUU)
 
 Control your Mac by talking. Hold **right Option** (or a shortcut you choose), say what you want, let go. Or switch on hands-free and just talk.

@@ -8,8 +8,8 @@ import SwiftUI
 /// Every call returns at once. Nothing here reads what the owner said, typed or saw.
 @MainActor enum Usage {
     private static let defaults = UserDefaults.standard
-    /// The settings switch. On unless the owner turns it off.
-    static var optedIn: Bool { defaults.object(forKey: "analytics") as? Bool ?? true }
+    /// The settings switch. Off by default in OsmoDive TMW; opt-in only.
+    static var optedIn: Bool { defaults.object(forKey: "analytics") as? Bool ?? Analytics.defaultOptIn }
     /// Private mode stops usage data whatever this switch says.
     static var sharing: Bool { optedIn && !Privacy.current }
     /// OSMODIVE_NO_ANALYTICS or DO_NOT_TRACK is set, so the switch has no effect.
@@ -19,7 +19,7 @@ import SwiftUI
     /// A build can set its own key in Info.plist. Otherwise the one constant in DiveCore.
     nonisolated static let key = (Bundle.main.object(forInfoDictionaryKey: "OsmoDivePostHogKey") as? String).flatMap { $0.isEmpty ? nil : $0 } ?? Analytics.projectKey
     nonisolated static let recorder = AnalyticsRecorder(folder: folder, key: key, platform: "macos", version: version,
-                                                        optedIn: !testing && (UserDefaults.standard.object(forKey: "analytics") as? Bool ?? true)
+                                                        optedIn: !testing && (UserDefaults.standard.object(forKey: "analytics") as? Bool ?? Analytics.defaultOptIn)
                                                             && !Privacy.current)
     /// The first-launch line shows until the window has been seen once.
     static var showNotice = false

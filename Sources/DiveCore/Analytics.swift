@@ -6,13 +6,14 @@ import Foundation
 public enum Analytics {
     /// The PostHog project key. It is a public ingestion key by PostHog's design: it can only add events, never read them.
     /// A build can set its own with the `OsmoDivePostHogKey` entry in Info.plist.
-    public static let projectKey = "phc_DoNxPSLsPmXtzX4HbZ7Z4LE4P37P7AKyo6HbkRoKbcz8"
+    public static let projectKey = ""
     public static let endpoint = URL(string: "https://us.i.posthog.com/batch/")!
     public static let privacyLink = URL(string: "https://github.com/shreyvaughn/osmodive#privacy-and-analytics")!
+    public static let defaultOptIn = false
     /// The settings switch and the one plain line under it.
     public static let toggleTitle = "Share anonymous usage data"
     public static let toggleNote = "Sends timings, errors and which features you use. Never your words, speech, screen, app names or files."
-    public static let notice = "OsmoDive sends anonymous usage data to help us improve it. No prompts, speech or screen content. Turn off in Settings."
+    public static let notice = "Anonymous usage data is off by default in OsmoDive TMW. You can opt in under Settings."
     /// Most events kept while offline. Older ones are dropped first.
     public static let mostQueued = 500
     public static let batchSize = 100

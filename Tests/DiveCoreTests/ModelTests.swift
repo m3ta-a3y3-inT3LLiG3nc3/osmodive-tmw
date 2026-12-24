@@ -514,3 +514,8 @@ private func fakeConfig(_ host: String, _ status: Int, _ body: String) -> URLSes
     #expect(CodexSession.rejected(nil, model: "gpt-5") == nil)
     #expect(!(ModelRejected(model: nil) as Error is BrainError))
 }
+
+@Test func omlxLocalPresetIsFirstAndValid() throws {
+    #expect(ModelChoice.presets.first(where: { $0.kind == .local })?.address == "http://127.0.0.1:8000/v1")
+    #expect(try ModelChoice(.local, address: "http://127.0.0.1:8000/v1").server().port == 8000)
+}

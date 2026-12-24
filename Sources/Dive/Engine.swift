@@ -1502,13 +1502,17 @@ private final class NoBrain: Brain {
     // MARK: acting
 
     private func gate(_ step: Step, _ target: Target?, _ focus: Target?, _ bundle: String, detail: String? = nil) async throws {
+        let app = job.home?.name ?? "this app"
+        let windowTitle: String = if let home = job.home ?? current() { await screen.title(home) } else { "" }
+        if M3taGuard.isRestricted(app: app, windowTitle: windowTitle) {
+            throw DiveError("Restricted M3ta-OS lane/window protected: handle manually.")
+        }
         // A click on Paste types whatever is on the clipboard, the same as the paste keys.
         if job.owner != nil, let target, VoiceGate.pastes(target) {
             throw DiveError("I did not click “\(target.label.prefix(40))” for a voice request. Say the text itself.")
         }
         let raw = Safety.check(step, target: target, focus: focus, bundle: bundle)
         var verdict = Safety.detailed(raw, detail)
-        let app = job.home?.name ?? "this app"
         // For a voice request the owner sees what it typed, such as the recipient and the message, before it sends.
         if job.owner != nil, case .confirm(let ask) = verdict, !job.typed.isEmpty {
             // Every address and number it typed, in full, so none hides in a long message.
@@ -1521,7 +1525,7 @@ private final class NoBrain: Brain {
         if !asking, case .confirm = verdict, Safety.runsCode(bundle), !Safety.meantCode(app: app, bundle: bundle, start: job.start, request: saidAll) {
             throw DiveError("I did not type or click in \(app), because you did not name it. Say its name if you want that.")
         }
-        let keep = Safety.keepsQuestion(step, target: target, focus: focus, words: job.owner.map { [$0] } ?? [request, job.earlier])
+        let keep = Safety.keepsQuestion(step, target: target, focus: focus, words: job.owner.map { [$0] } ?? [request, job.earlier]) || M3taGuard.requiresConfirmation(step: step, target: target, verdict: verdict)
         try await settle(verdict, keep: keep)
     }
 

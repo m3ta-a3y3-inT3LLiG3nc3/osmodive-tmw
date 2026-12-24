@@ -19,6 +19,7 @@ public struct ModelChoice: Codable, Equatable, Sendable {
     public var earlyPlans: Int { switch kind { case .claude, .chatgpt: 3; case .api: 1; case .local: 0 } }
 
     public static let presets: [(name: String, kind: Kind, address: String)] = [
+        ("oMLX (M3ta-OS)", .local, "http://127.0.0.1:8000/v1"),
         ("Ollama", .local, "http://localhost:11434/v1"), ("LM Studio", .local, "http://localhost:1234/v1"),
         ("OpenAI", .api, "https://api.openai.com/v1"), ("OpenRouter", .api, "https://openrouter.ai/api/v1"),
         ("Gemini", .api, "https://generativelanguage.googleapis.com/v1beta/openai"),

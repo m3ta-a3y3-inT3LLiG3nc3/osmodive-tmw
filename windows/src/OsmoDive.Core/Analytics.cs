@@ -13,7 +13,7 @@ public static class Analytics
 {
     /// <summary>The PostHog project key. A public ingestion key by PostHog's design: it can only add events, never read them.
     /// A build can set its own with the MSBuild property OsmoDivePostHogKey.</summary>
-    public const string ProjectKey = "phc_DoNxPSLsPmXtzX4HbZ7Z4LE4P37P7AKyo6HbkRoKbcz8";
+    public const string ProjectKey = "";
     public static readonly Uri Endpoint = new("https://us.i.posthog.com/batch/");
     public const string PrivacyLink = "https://github.com/shreyvaughn/osmodive#privacy-and-analytics";
     public const string ToggleTitle = "Share anonymous usage data";

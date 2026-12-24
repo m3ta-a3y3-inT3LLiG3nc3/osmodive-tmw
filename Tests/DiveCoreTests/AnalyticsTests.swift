@@ -112,3 +112,14 @@ private func recorder(optedIn: Bool = true, env: [String: String] = [:], ok: Boo
     #expect(!FileManager.default.fileExists(atPath: folder.appendingPathComponent("install-id").path))
     #expect(!FileManager.default.fileExists(atPath: folder.appendingPathComponent("last-active").path))
 }
+
+@Test func analyticsDefaultsToOptOut() {
+    #expect(Analytics.defaultOptIn == false)
+    #expect(Analytics.projectKey.isEmpty)
+    let (r, sent, folder) = recorder(optedIn: Analytics.defaultOptIn)
+    r.track("osmodive_app_started", ["os": "macos"])
+    r.dailyActive()
+    r.flush(); r.finish(wait: 1)
+    #expect(!r.isEnabled && r.pending == 0 && sent.count == 0)
+    #expect(!FileManager.default.fileExists(atPath: folder.path))
+}

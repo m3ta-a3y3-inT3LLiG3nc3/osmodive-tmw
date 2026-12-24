@@ -5,3 +5,6 @@
 *.log
 *.p12
 *.pem
+.ijfw/
+ijfw/
+.kombai/

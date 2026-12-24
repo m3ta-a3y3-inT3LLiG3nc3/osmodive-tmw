@@ -94,7 +94,7 @@ struct ModelPicker<M: DiveModel>: View {
         Provider(lane: .claude, kind: .claude, title: "Claude plan", detail: "Uses your Claude Code login", symbol: "sparkle", tint: Color(red: 0.85, green: 0.47, blue: 0.34), beta: false),
         Provider(lane: .claudeKey, kind: nil, title: "Claude API key (fast)", detail: "Anthropic directly, billed per token", symbol: "bolt.fill", tint: Color(red: 0.85, green: 0.47, blue: 0.34), beta: false),
         Provider(lane: .chatgpt, kind: .chatgpt, title: "ChatGPT plan", detail: "Uses your Codex login", symbol: "bubble.left.fill", tint: Color(red: 0.06, green: 0.64, blue: 0.5), beta: true),
-        Provider(lane: .local, kind: .local, title: "Local model", detail: "Ollama or LM Studio on this Mac", symbol: "desktopcomputer", tint: .gray, beta: true),
+        Provider(lane: .local, kind: .local, title: "Local model", detail: "oMLX, Ollama or LM Studio on this Mac", symbol: "desktopcomputer", tint: .gray, beta: true),
         Provider(lane: .api, kind: .api, title: "API key", detail: "OpenAI, OpenRouter, Gemini or another server", symbol: "key.fill", tint: .purple, beta: true),
     ]
 
@@ -282,7 +282,7 @@ struct ModelPicker<M: DiveModel>: View {
         case (.claude, .signedOut?): "Claude Code is not signed in. Set up signs you in."
         case (.chatgpt, .missing?): "Codex is not on this Mac. Set up installs it and signs you in with ChatGPT."
         case (.chatgpt, .signedOut?): "Codex is not signed in with ChatGPT. Set up signs you in."
-        case (.local, .missing?): "No Ollama or LM Studio is running on this Mac. Start one and OsmoDive finds it."
+        case (.local, .missing?): "No oMLX, Ollama or LM Studio server is running on this Mac. Start one and OsmoDive finds it."
         default: nil
         }
     }
