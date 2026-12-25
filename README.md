@@ -20,19 +20,23 @@ Control your Mac by talking. Hold **right Option** (or a shortcut you choose), s
 > **Early version.** It clicks and types for you, and it can make mistakes. Text on a web page could also try to mislead the AI. Keep "Ask before risky steps" on until you trust it, and do not leave it alone with anything important.
 
 ## What you need
-- macOS 13 or later (Intel or Apple silicon). "Look at pictures" needs macOS 14 or later.
-- Xcode with Swift 6.2 or later
+- macOS 15.6 or later (Intel or Apple silicon) to build and install it. The app itself runs on macOS 13 or later, but there is no Mac download, and Xcode 26 does not run on older macOS. "Look at pictures" needs macOS 14 or later.
+- Xcode 26 or later (Swift 6.2 or later). Open it once after installing it, so it can finish its own setup. Newer Xcode versions need a newer macOS: see [Apple's table](https://developer.apple.com/xcode/system-requirements/).
 - One AI from the table below
 - For hands-free and the best speech recognition (NVIDIA Parakeet, recommended): Apple silicon and about 2.5 GB of disk space. Intel Macs use Apple's speech recognition.
 
 ## Install
 > **Cloned before v0.6.0?** Run `git pull && Support/install` once in your clone. From then on OsmoDive checks for updates by itself.
 
-Run this inside this folder.
+Clone this repository, then run the installer inside the clone. Keep the folder: OsmoDive updates itself from it.
 
 ```bash
+git clone https://github.com/m3ta-a3y3-inT3LLiG3nc3/osmodive-tmw.git
+cd osmodive-tmw
 Support/install
 ```
+
+`Support/install` builds OsmoDive, quits a running copy, replaces `/Applications/OsmoDive.app` and opens it. To only build and test, without touching the installed app, run `swift build`, `swift test` and `Support/build-app` (it makes `.build/OsmoDive.app`).
 
 On Apple silicon, OsmoDive then offers Parakeet speech (recommended, about 2.5 GB) on the Home page of its window. Click "Set Up" and keep the app open. It installs on its own, with no Homebrew needed, and starts Parakeet when it finishes. Until then holding right Option uses Apple's speech recognition. You can also run `Support/setup-speech` in this folder.
 
@@ -46,6 +50,7 @@ OsmoDive asks GitHub for the newest release when it starts and once a day. Only 
 
 - **Update** opens Terminal and runs `git pull --ff-only` and `Support/install` in the clone you installed from, then OsmoDive opens again.
 - **If the clone has your own changes,** is on another branch or has moved, Update opens the [releases page](https://github.com/shreyvaughn/osmodive/releases) instead. Update it by hand with `git pull && Support/install`.
+- **In a clone of a fork,** such as this one, OsmoDive still looks for releases in `shreyvaughn/osmodive`, but `git pull` takes from the fork. Until the fork has the new version, Update installs the same version again and keeps offering the update. Bring the fork's `main` up to date first ("Sync fork" on GitHub).
 - **To switch it off,** turn off "Check for updates" in the OsmoDive window, or turn on [private mode](#private-mode).
 
 Each release comes from the `VERSION` file. When a change to it reaches `main`, CI tags it and publishes a GitHub Release with the Windows zips.
