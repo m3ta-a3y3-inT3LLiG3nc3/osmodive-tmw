@@ -296,7 +296,8 @@ public sealed class ClaudeSession : IBrain, IDisposable
             input!.Write(message.ToJsonString(new JsonSerializerOptions { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping }) + "\n");
             input.Flush();
         }
-        catch (Exception) { Teardown(new BrainError("Claude stopped. Try again.")); }
+        // The process ended before it read the turn. ReadLoop sees its output end and reports the exit code and the reason.
+        catch (Exception) { }
     }
 
     /// <summary>A stalled reply ends the request. Late steps must never run on a changed screen.</summary>
